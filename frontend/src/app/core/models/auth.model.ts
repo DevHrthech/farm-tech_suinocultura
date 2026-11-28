@@ -27,3 +27,16 @@ export interface User {
   role: string;
   avatarUrl?: string | null;
 }
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  password: string;
+}
+
+export interface MessageResponse {
+  message: string;
+}

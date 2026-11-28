@@ -3,7 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { LoginRequest, RegisterRequest, LoginResponse, User } from '../models/auth.model';
+import {
+  LoginRequest,
+  RegisterRequest,
+  LoginResponse,
+  User,
+  ForgotPasswordRequest,
+  ResetPasswordRequest,
+  MessageResponse,
+} from '../models/auth.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -44,6 +52,14 @@ export class AuthService {
     return this.http.post<LoginResponse>(`${this.apiUrl}/register`, data).pipe(
       tap((response) => this.saveSession(response, rememberMe))
     );
+  }
+
+  forgotPassword(data: ForgotPasswordRequest): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.apiUrl}/forgot-password`, data);
+  }
+
+  resetPassword(data: ResetPasswordRequest): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.apiUrl}/reset-password`, data);
   }
 
   logout(): void {

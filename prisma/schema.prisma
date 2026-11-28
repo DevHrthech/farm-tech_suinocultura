@@ -25,26 +25,43 @@ model Projeto {
 }
 
 model User {
-  id           String   @id
-  nomeCompleto String   @map("nome_completo")
-  email        String   @unique
-  passwordHash String   @map("password_hash")
-  role         String   @default("admin")
-  isActive     Boolean  @default(true) @map("is_active")
-  avatarUrl    String?  @map("avatar_url")
-  tenantId     String   @default("tenant-1") @map("tenant_id")
-  idProjeto    String   @default("5119fe85-1f7e-44d3-b50c-fbf97e64c33c") @map("id_projeto")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id               String    @id
+  nomeCompleto     String    @map("nome_completo")
+  email            String    @unique
+  passwordHash     String    @map("password_hash")
+  role             String    @default("admin")
+  isActive         Boolean   @default(true) @map("is_active")
+  avatarUrl        String?   @map("avatar_url")
+  tenantId         String    @default("tenant-1") @map("tenant_id")
+  idProjeto        String    @default("5119fe85-1f7e-44d3-b50c-fbf97e64c33c") @map("id_projeto")
+  passwordChangedAt DateTime @default(now()) @map("password_changed_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
 
-  projeto           Projeto             @relation(fields: [idProjeto], references: [idProjeto])
-  courses           Course[]            @relation("CourseAuthor")
-  progress          LessonProgress[]
-  quizAttempts      QuizAttempt[]
-  instructorRequest InstructorRequest?
-  notifications     Notification[]
+  projeto             Projeto              @relation(fields: [idProjeto], references: [idProjeto])
+  courses             Course[]             @relation("CourseAuthor")
+  progress            LessonProgress[]
+  quizAttempts        QuizAttempt[]
+  instructorRequest   InstructorRequest?
+  notifications       Notification[]
+  passwordResetTokens PasswordResetToken[]
 
   @@map("users")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@map("password_reset_tokens")
 }
 
 model Course {

@@ -13,6 +13,8 @@ import { QuizManage } from './features/quiz/quiz-manage/quiz-manage';
 import { QuizQuestionForm } from './features/quiz/quiz-question-form/quiz-question-form';
 import { LoginComponent } from './features/auth/login/login';
 import { RegisterComponent } from './features/auth/register/register';
+import { ForgotPasswordComponent } from './features/auth/forgot-password/forgot-password';
+import { ResetPasswordComponent } from './features/auth/reset-password/reset-password';
 import { ProfileComponent } from './features/profile/profile';
 import { UserManagement } from './features/admin/user-management/user-management';
 import { authGuard } from './core/guards/auth.guard';
@@ -24,6 +26,8 @@ const adminGuard = roleGuard(['admin']);
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   { path: '', component: Dashboard, canActivate: [authGuard] },
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },

@@ -35,7 +35,7 @@ export const UserModel = {
     const passwordHash = await bcrypt.hash(password, 10);
     return prisma.user.update({
       where: { id: userId },
-      data: { passwordHash },
+      data: { passwordHash, passwordChangedAt: new Date() },
     });
   },
 

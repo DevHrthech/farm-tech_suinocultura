@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import prisma from "../lib/prisma";
 
 export interface AuthRequest extends Request {
   user?: {
@@ -10,7 +11,7 @@ export interface AuthRequest extends Request {
   tenantId?: string;
 }
 
-export const authMiddleware = (
+export const authMiddleware = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
@@ -26,9 +27,24 @@ export const authMiddleware = (
       userId: string;
       tenantId: string;
       role: string;
+      iat: number;
     };
 
-    req.user = decoded;
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.userId },
+      select: { passwordChangedAt: true, isActive: true },
+    });
+
+    if (!user || !user.isActive) {
+      return res.status(401).json({ error: "Token inválido" });
+    }
+
+    const passwordChangedAtSeconds = Math.floor(user.passwordChangedAt.getTime() / 1000);
+    if (decoded.iat < passwordChangedAtSeconds) {
+      return res.status(401).json({ error: "Sessão expirada. Faça login novamente." });
+    }
+
+    req.user = { userId: decoded.userId, tenantId: decoded.tenantId, role: decoded.role };
     req.tenantId = decoded.tenantId;
     next();
   } catch (error) {
