@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://farm-tech-suinocultura-637o.onrender.com' // Para desenvolvimento
+  apiUrl: 'https://farm-tech-suinocultura-7pcz.onrender.com' // Para desenvolvimento
 };
